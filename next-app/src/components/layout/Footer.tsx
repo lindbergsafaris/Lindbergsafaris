@@ -103,7 +103,7 @@ const Footer = () => {
                 </Link>
               </li>
               <li>
-                <Link href="/tours" className="hover:text-primary-dark transition-colors">
+                <Link href="/destinations" className="hover:text-primary-dark transition-colors">
                   {t('footer.destinations', 'Destinations')}
                 </Link>
               </li>
@@ -164,7 +164,7 @@ const Footer = () => {
               <li className="flex items-center gap-3">
                 <Mail size={20} className="text-primary-dark shrink-0" />
                 <div>
-                  <p>lindberg@lindbergsafari.com</p>
+                  <p>lindberg@lindbergsafaris.com</p>
                 </div>
               </li>
             </ul>

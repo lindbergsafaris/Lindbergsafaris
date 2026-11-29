@@ -78,11 +78,13 @@ export const metadata: Metadata = {
 
 const PIXEL_ID = process.env.NEXT_PUBLIC_META_PIXEL_ID || '1514671186970432';
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
+  const { getDestinationCategories } = await import('@/lib/data');
+  const destinationCategories = await getDestinationCategories().catch(() => []);
   return (
     <html lang="en" className={`${inter.variable} ${playfair.variable}`}>
       <head>
@@ -116,7 +118,7 @@ export default function RootLayout({
           />
         </noscript>
         <MetaPixelTracker />
-        <Header />
+        <Header initialCategories={destinationCategories} />
         <MainWrapper>{children}</MainWrapper>
         <Footer />
         <FloatingSocials />

@@ -3,6 +3,7 @@ import Image from 'next/image';
 import { Clock, Users, Star } from 'lucide-react';
 import Card from '@/components/ui/Card';
 import Button from '@/components/ui/Button';
+import { formatPrice } from '@/lib/formatPrice';
 
 interface TourCardProps {
   id: string;
@@ -61,7 +62,7 @@ const TourCard: React.FC<TourCardProps> = ({
         <div className="mt-auto flex items-center justify-between">
           <div>
             <span className="text-xs text-gray-600 block">From</span>
-            <span className="text-lg font-bold text-primary">KSH {price}</span>
+            <span className="text-lg font-bold text-primary">{formatPrice(price)}</span>
           </div>
           <Link href={`/tours/${id}`} aria-label={`View details for ${title}`}>
             <Button size="sm" variant="outline">

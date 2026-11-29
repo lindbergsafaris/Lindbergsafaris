@@ -10,9 +10,14 @@ import Container from '@/components/ui/Container';
 import Button from '@/components/ui/Button';
 import LanguageSelector from '@/components/LanguageSelector';
 import { cn } from '@/lib/utils';
+import { DestinationCategory } from '@/types';
 import '@/lib/i18n';
 
-const Header = () => {
+interface HeaderProps {
+  initialCategories?: DestinationCategory[];
+}
+
+const Header = ({ initialCategories }: HeaderProps) => {
   const pathname = usePathname();
   const isAdmin = pathname?.startsWith('/admin') ?? false;
   const { t } = useTranslation('common');
@@ -20,10 +25,12 @@ const Header = () => {
   const [isVisible, setIsVisible] = useState(true);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [openDropdown, setOpenDropdown] = useState<string | null>(null);
-  const [destinationCategories, setDestinationCategories] = useState<any[]>([]);
+  const [destinationCategories, setDestinationCategories] = useState<DestinationCategory[]>(
+    initialCategories || []
+  );
 
   useEffect(() => {
-    if (isAdmin) return;
+    if (isAdmin || (initialCategories && initialCategories.length > 0)) return;
     const fetchCategories = async () => {
       try {
         const res = await fetch('/api/regions');
@@ -35,7 +42,7 @@ const Header = () => {
       }
     };
     fetchCategories();
-  }, [isAdmin]);
+  }, [isAdmin, initialCategories]);
 
   useEffect(() => {
     let lastScrollY = window.scrollY;
@@ -70,7 +77,7 @@ const Header = () => {
       name: t('nav.services', 'Services'),
       path: '#',
       dropdown: [
-        { name: t('services.airticketing', 'Air Ticketing'), path: '/services/airticketing' },
+        { name: t('services.airticketing', 'Air Ticketing'), path: '/services/flights' },
         { name: t('services.hotelBooking', 'Hotel Booking'), path: '/services/hotel-booking' },
         { name: t('services.transportServices', 'Transport Services'), path: '/services/transport' },
         { name: t('services.visaApplications', 'Visa Applications'), path: '/services/visa' },

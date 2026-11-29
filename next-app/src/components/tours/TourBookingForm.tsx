@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { Calendar } from 'lucide-react';
 import Button from '@/components/ui/Button';
 import { createBookingMessage } from '@/lib/bookingUtils';
+import { formatPrice } from '@/lib/formatPrice';
 
 interface TourBookingFormProps {
   tourTitle: string;
@@ -79,11 +80,11 @@ const TourBookingForm = ({ tourTitle, tourPrice, tourDuration }: TourBookingForm
         <div className="pt-4 border-t border-gray-200">
           <div className="flex justify-between mb-2">
             <span className="text-gray-700">Base Price</span>
-            <span className="font-medium">KSH {tourPrice}</span>
+            <span className="font-medium">{formatPrice(tourPrice)}</span>
           </div>
           <div className="flex justify-between text-lg font-bold text-primary mt-4 mb-6">
             <span>Total</span>
-            <span>KSH {totalPrice}</span>
+            <span>{formatPrice(totalPrice)}</span>
           </div>
           <Button type="submit" className="w-full">
             Proceed to Booking

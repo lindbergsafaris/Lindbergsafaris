@@ -11,6 +11,7 @@ import { getTourBySlug, getTourById, getAllTourSlugs, getRedirectForPath } from 
 import { isUUID, slugify } from '@/lib/slugUtils';
 import { createBreadcrumbsSchema } from '@/lib/breadcrumbs';
 import { SITE_URL } from '@/lib/siteConfig';
+import { formatPrice } from '@/lib/formatPrice';
 
 export const revalidate = 60;
 
@@ -178,7 +179,7 @@ export default async function TourDetailPage({ params }: PageProps) {
             <div className="bg-white/10 backdrop-blur-md p-6 rounded-lg border border-white/20 min-w-[280px]">
               <div className="text-sm text-gray-200 mb-1">Starting From</div>
               <div className="text-3xl font-bold text-white mb-4">
-                KSH {tour.price} <span className="text-sm font-normal text-gray-300">/ person</span>
+                {formatPrice(tour.price)} <span className="text-sm font-normal text-gray-300">/ person</span>
               </div>
               <a
                 href="#booking-form"
