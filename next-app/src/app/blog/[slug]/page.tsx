@@ -200,6 +200,7 @@ export default async function BlogPostPage({ params }: PageProps) {
 
       <Section className="bg-white pt-16">
         <Container>
+          <h2 className="sr-only">{post.title} Article</h2>
           <div className="max-w-[1100px] mx-auto">
             <div className="prose prose-lg max-w-none prose-headings:font-serif prose-headings:font-bold prose-headings:text-primary prose-p:text-gray-700 prose-p:leading-relaxed prose-a:text-primary hover:prose-a:text-primary/80 transition-colors">
               {Array.isArray(post.content) ? (

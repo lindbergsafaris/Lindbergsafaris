@@ -108,6 +108,7 @@ export default async function BlogPage() {
                         </div>
                         <Link
                           href={`/blog/${postSlug}`}
+                          aria-label={`Read more about ${post.title}`}
                           className="text-primary font-bold text-sm flex items-center gap-1 hover:gap-2 transition-all"
                         >
                           Read More <ArrowRight size={16} />

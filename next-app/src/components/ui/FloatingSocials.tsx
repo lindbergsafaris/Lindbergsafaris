@@ -54,7 +54,7 @@ const FloatingSocials = () => {
                     href={social.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className={`p-3 text-white transition-all duration-300 transform hover:translate-x-1 hover:scale-110 shadow-lg rounded-r-md ${social.color} ${social.hoverColor}`}
+                    className={`min-w-[44px] min-h-[44px] flex items-center justify-center p-3 text-white transition-all duration-300 transform hover:translate-x-1 hover:scale-110 shadow-lg rounded-r-md ${social.color} ${social.hoverColor}`}
                     aria-label={social.name}
                 >
                     {social.icon}

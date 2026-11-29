@@ -213,14 +213,14 @@ export default async function AccommodationPolymorphicPage({ params }: PageProps
                       </div>
                       <div className="p-6 flex-1 flex flex-col justify-between">
                         <div>
-                          <div className="flex items-center gap-1 text-sm text-gray-500 mb-2">
-                            <MapPin size={14} className="text-primary" />
+                          <div className="flex items-center gap-1 text-sm text-gray-600 mb-2">
+                            <MapPin size={14} className="text-primary" aria-hidden="true" />
                             {acc.location || 'East Africa'}
                           </div>
                           <h2 className="text-xl font-serif font-bold mb-4">{acc.name}</h2>
                         </div>
                         <div className="flex items-center justify-end mt-4">
-                          <Link href={`/accommodation/${accSlug}`}>
+                          <Link href={`/accommodation/${accSlug}`} aria-label={`View details for ${acc.name}`}>
                             <Button size="sm" variant="outline">
                               View Details
                             </Button>

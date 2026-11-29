@@ -199,6 +199,7 @@ export default function ServicesPage() {
                   <div className="mt-auto pt-4">
                     <Link
                       href={linkTarget}
+                      aria-label={`${isInternalDetailPage ? 'Learn more about' : 'Inquire about'} ${service.title}`}
                       className="inline-flex items-center gap-2 text-primary font-bold hover:text-primary-dark transition-colors"
                     >
                       {isInternalDetailPage ? 'Learn More' : 'Inquire Now'}

@@ -218,7 +218,7 @@ const Header = () => {
             href="https://www.tripadvisor.com/Attraction_Review-g294207-d17384036-Reviews-Lindberg_Holidays_and_Safaris-Nairobi.html"
             target="_blank"
             rel="noopener noreferrer"
-            className="hover:opacity-80 transition-opacity"
+            className="min-w-[44px] min-h-[44px] flex items-center justify-center hover:opacity-80 transition-opacity"
             aria-label="TripAdvisor Reviews"
           >
             <Image
@@ -238,7 +238,7 @@ const Header = () => {
 
         {/* Mobile Menu Toggle */}
         <button
-          className="lg:hidden p-2 text-gray-800"
+          className="lg:hidden min-w-[44px] min-h-[44px] flex items-center justify-center p-2 text-gray-800"
           onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
           aria-label={isMobileMenuOpen ? "Close menu" : "Open menu"}
         >

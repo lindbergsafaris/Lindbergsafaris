@@ -47,20 +47,20 @@ const TourCard: React.FC<TourCardProps> = ({
           <Link href={`/tours/${id}`} aria-label={`View details for ${title}`}>{title}</Link>
         </h2>
 
-        <div className="flex items-center gap-4 text-sm text-gray-500 mb-4">
+        <div className="flex items-center gap-4 text-sm text-gray-600 mb-4">
           <div className="flex items-center gap-1">
-            <Clock size={14} />
+            <Clock size={14} aria-hidden="true" />
             <span>{duration}</span>
           </div>
           <div className="flex items-center gap-1">
-            <Users size={14} />
+            <Users size={14} aria-hidden="true" />
             <span>{groupSize}</span>
           </div>
         </div>
 
         <div className="mt-auto flex items-center justify-between">
           <div>
-            <span className="text-xs text-gray-500 block">From</span>
+            <span className="text-xs text-gray-600 block">From</span>
             <span className="text-lg font-bold text-primary">KSH {price}</span>
           </div>
           <Link href={`/tours/${id}`} aria-label={`View details for ${title}`}>

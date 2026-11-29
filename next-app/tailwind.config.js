@@ -9,8 +9,8 @@ module.exports = {
     extend: {
       colors: {
         primary: {
-          DEFAULT: "#2E8B57", // Jungle Green
-          light: "#3CB371", // Medium Sea Green
+          DEFAULT: "#226D43", // Deep Jungle Green (WCAG AA >= 4.5:1 with white & secondary-light)
+          light: "#2E8B57", // Medium Jungle Green
           dark: "#1B5E20", // Dark Green
         },
         secondary: {
