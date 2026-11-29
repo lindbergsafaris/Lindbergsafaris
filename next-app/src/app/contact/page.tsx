@@ -1,4 +1,5 @@
 import { Metadata } from 'next';
+import Image from 'next/image';
 import { Mail, Phone, MapPin, Clock } from 'lucide-react';
 import Container from '@/components/ui/Container';
 import Section from '@/components/ui/Section';
@@ -49,14 +50,17 @@ export default function ContactPage() {
       <JsonLd schema={schema} />
 
       {/* Hero */}
-      <div className="relative h-[40vh] min-h-[300px] flex items-center justify-center text-white">
-        <div
-          className="absolute inset-0 bg-cover bg-center z-0"
-          style={{
-            backgroundImage:
-              'url("https://images.unsplash.com/photo-1493962853295-0fd70327578a?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80")',
-          }}
-        >
+      <div className="relative h-[40vh] min-h-[300px] flex items-center justify-center text-white overflow-hidden">
+        <div className="absolute inset-0 z-0">
+          <Image
+            src="https://images.unsplash.com/photo-1493962853295-0fd70327578a?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80"
+            alt="Contact Lindberg Safaris"
+            fill
+            sizes="100vw"
+            className="object-cover"
+            priority
+            fetchPriority="high"
+          />
           <div className="absolute inset-0 bg-black/60" />
         </div>
         <Container className="relative z-10 text-center">

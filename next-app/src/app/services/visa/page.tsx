@@ -1,4 +1,5 @@
 import { Metadata } from 'next';
+import Image from 'next/image';
 import { Check } from 'lucide-react';
 import Container from '@/components/ui/Container';
 import Section from '@/components/ui/Section';
@@ -71,14 +72,17 @@ export default function VisaPage() {
       <JsonLd schema={breadcrumbsSchema} />
 
       {/* Hero Section */}
-      <div className="relative h-[50vh] min-h-[400px] flex items-center justify-center text-white">
-        <div
-          className="absolute inset-0 bg-cover bg-center z-0"
-          style={{
-            backgroundImage:
-              'url("https://res.cloudinary.com/dbqdpitah/image/upload/v1771070434/visa-application1_kwg8pk.jpg")',
-          }}
-        >
+      <div className="relative h-[50vh] min-h-[400px] flex items-center justify-center text-white overflow-hidden">
+        <div className="absolute inset-0 z-0">
+          <Image
+            src="https://res.cloudinary.com/dbqdpitah/image/upload/v1771070434/visa-application1_kwg8pk.jpg"
+            alt="Visa Application Assistance in Kenya"
+            fill
+            sizes="100vw"
+            className="object-cover"
+            priority
+            fetchPriority="high"
+          />
           <div className="absolute inset-0 bg-black/60" />
         </div>
         <Container className="relative z-10 text-center max-w-5xl">
@@ -131,12 +135,14 @@ export default function VisaPage() {
               </div>
             </div>
 
-            <div>
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
+            <div className="relative h-[400px] rounded-2xl shadow-xl overflow-hidden">
+              <Image
                 src="https://res.cloudinary.com/dbqdpitah/image/upload/v1771070435/visa-application2_nnkj1a.jpg"
                 alt="Visa Application Assistance"
-                className="rounded-2xl shadow-xl w-full h-[400px] object-cover"
+                fill
+                sizes="(max-width: 768px) 100vw, 50vw"
+                className="object-cover"
+                loading="lazy"
               />
             </div>
           </div>
@@ -152,9 +158,13 @@ export default function VisaPage() {
                   key={index}
                   className="group relative h-48 rounded-xl overflow-hidden shadow-md flex items-end p-6 text-white"
                 >
-                  <div
-                    className="absolute inset-0 bg-cover bg-center transition-transform duration-500 group-hover:scale-110"
-                    style={{ backgroundImage: `url("${visa.image}")` }}
+                  <Image
+                    src={visa.image}
+                    alt={visa.name}
+                    fill
+                    sizes="(max-width: 640px) 100vw, (max-width: 768px) 50vw, 33vw"
+                    className="object-cover transition-transform duration-500 group-hover:scale-110"
+                    loading="lazy"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent" />
                   <h4 className="relative z-10 text-xl font-bold font-serif">{visa.name}</h4>

@@ -1,4 +1,5 @@
 import { Metadata } from 'next';
+import Image from 'next/image';
 import { notFound, permanentRedirect } from 'next/navigation';
 import { Calendar, Info, MapPin } from 'lucide-react';
 import { PortableText } from '@portabletext/react';
@@ -119,11 +120,17 @@ export default async function DestinationDetailPage({ params }: PageProps) {
       <JsonLd schema={breadcrumbsSchema} />
 
       {/* Hero */}
-      <div className="relative h-[60vh] min-h-[400px] flex items-center justify-center text-white">
-        <div
-          className="absolute inset-0 bg-cover bg-center z-0"
-          style={{ backgroundImage: `url("${destImage}")` }}
-        >
+      <div className="relative h-[60vh] min-h-[400px] flex items-center justify-center text-white overflow-hidden">
+        <div className="absolute inset-0 z-0">
+          <Image
+            src={destImage}
+            alt={destination.name}
+            fill
+            sizes="100vw"
+            className="object-cover"
+            priority
+            fetchPriority="high"
+          />
           <div className="absolute inset-0 bg-black/50" />
         </div>
         <Container className="relative z-10 text-center">
@@ -155,11 +162,14 @@ export default async function DestinationDetailPage({ params }: PageProps) {
                             if (!value?.url) return null;
                             return (
                               <figure className="my-8">
-                                {/* eslint-disable-next-line @next/next/no-img-element */}
-                                <img
+                                <Image
                                   src={value.url}
                                   alt={value.alt || 'Destination Image'}
+                                  width={900}
+                                  height={600}
+                                  sizes="(max-width: 1024px) 100vw, 66vw"
                                   className="w-full mx-auto h-auto rounded-lg shadow-md"
+                                  loading="lazy"
                                 />
                                 {value.caption && (
                                   <figcaption className="text-center text-sm text-gray-400 mt-2 italic">
@@ -173,11 +183,14 @@ export default async function DestinationDetailPage({ params }: PageProps) {
                             if (!value?.url) return null;
                             return (
                               <figure className="my-8">
-                                {/* eslint-disable-next-line @next/next/no-img-element */}
-                                <img
+                                <Image
                                   src={value.url}
                                   alt={value.alt || 'Destination Image'}
+                                  width={900}
+                                  height={600}
+                                  sizes="(max-width: 1024px) 100vw, 66vw"
                                   className="w-full mx-auto h-auto rounded-lg shadow-md"
+                                  loading="lazy"
                                 />
                                 {value.caption && (
                                   <figcaption className="text-center text-sm text-gray-400 mt-2 italic">
@@ -220,12 +233,14 @@ export default async function DestinationDetailPage({ params }: PageProps) {
                   <div className="space-y-12">
                     {destination.placesToVisit.map((place: PlaceToVisit, index: number) => (
                       <div key={index} className="flex flex-col md:flex-row gap-8 items-start">
-                        <div className="md:w-1/2 overflow-hidden rounded-xl shadow-md">
-                          {/* eslint-disable-next-line @next/next/no-img-element */}
-                          <img
+                        <div className="md:w-1/2 overflow-hidden rounded-xl shadow-md relative h-64 w-full">
+                          <Image
                             src={place.image}
                             alt={place.title}
-                            className="w-full h-64 object-cover hover:scale-105 transition-transform duration-500"
+                            fill
+                            sizes="(max-width: 768px) 100vw, 33vw"
+                            className="object-cover hover:scale-105 transition-transform duration-500"
+                            loading="lazy"
                           />
                         </div>
                         <div className="md:w-1/2">

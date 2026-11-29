@@ -1,5 +1,6 @@
 import { Metadata } from 'next';
 import Link from 'next/link';
+import Image from 'next/image';
 import { notFound, permanentRedirect } from 'next/navigation';
 import { Star, MapPin, Check, ArrowLeft } from 'lucide-react';
 import Container from '@/components/ui/Container';
@@ -163,13 +164,17 @@ export default async function AccommodationPolymorphicPage({ params }: PageProps
         <JsonLd schema={breadcrumbsSchema} />
 
         {/* Hero Section */}
-        <div className="relative h-[60vh] min-h-[400px] flex items-center justify-center text-white">
-          <div
-            className="absolute inset-0 bg-cover bg-center z-0"
-            style={{
-              backgroundImage: `url("https://res.cloudinary.com/dbqdpitah/image/upload/v1771310598/pexels-renato-conti-1385524-2677843_rcoj7q.jpg")`,
-            }}
-          >
+        <div className="relative h-[60vh] min-h-[400px] flex items-center justify-center text-white overflow-hidden">
+          <div className="absolute inset-0 z-0">
+            <Image
+              src="https://res.cloudinary.com/dbqdpitah/image/upload/v1771310598/pexels-renato-conti-1385524-2677843_rcoj7q.jpg"
+              alt={info.h1}
+              fill
+              sizes="100vw"
+              className="object-cover"
+              priority
+              fetchPriority="high"
+            />
             <div className="absolute inset-0 bg-black/50" />
           </div>
           <Container className="relative z-10 text-center">
@@ -190,16 +195,18 @@ export default async function AccommodationPolymorphicPage({ params }: PageProps
                       className="bg-secondary-light rounded-xl overflow-hidden shadow-sm border border-gray-100 group hover:shadow-md transition-all flex flex-col flex-grow basis-full md:basis-[calc(50%-2rem)] lg:basis-[calc(33.333%-2rem)]"
                     >
                       <div className="h-64 overflow-hidden relative">
-                        {/* eslint-disable-next-line @next/next/no-img-element */}
-                        <img
+                        <Image
                           src={
                             acc.image?.url ||
                             'https://images.unsplash.com/photo-1566073771259-6a8506099945?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80'
                           }
                           alt={acc.name}
-                          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                          fill
+                          sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                          className="object-cover group-hover:scale-105 transition-transform duration-500"
+                          loading="lazy"
                         />
-                        <div className="absolute top-3 right-3 bg-white/90 backdrop-blur-sm px-2 py-1 rounded text-xs font-bold flex items-center gap-1">
+                        <div className="absolute top-3 right-3 bg-white/90 backdrop-blur-sm px-2 py-1 rounded text-xs font-bold flex items-center gap-1 z-10">
                           <Star size={12} className="text-accent fill-accent" />
                           {acc.rating || 5}.0
                         </div>
@@ -284,13 +291,16 @@ export default async function AccommodationPolymorphicPage({ params }: PageProps
       <JsonLd schema={breadcrumbsSchema} />
 
       {/* Hero Section */}
-      <div className="relative h-[60vh] min-h-[500px] bg-gray-900">
+      <div className="relative h-[60vh] min-h-[500px] bg-gray-900 overflow-hidden">
         <div className="absolute inset-0">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
+          <Image
             src={accImage}
             alt={accommodation.name}
-            className="w-full h-full object-cover opacity-60"
+            fill
+            sizes="100vw"
+            className="object-cover opacity-60"
+            priority
+            fetchPriority="high"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent" />
         </div>

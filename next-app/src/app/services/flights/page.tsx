@@ -1,4 +1,6 @@
 import { Metadata } from 'next';
+import Image from 'next/image';
+import { Train, Bus } from 'lucide-react';
 import Container from '@/components/ui/Container';
 import Section from '@/components/ui/Section';
 import Button from '@/components/ui/Button';
@@ -60,14 +62,17 @@ export default function FlightsPage() {
       <JsonLd schema={schema} />
       <JsonLd schema={breadcrumbsSchema} />
 
-      <div className="relative h-[40vh] min-h-[300px] flex items-center justify-center text-white">
-        <div
-          className="absolute inset-0 bg-cover bg-center z-0"
-          style={{
-            backgroundImage:
-              'url("https://images.unsplash.com/photo-1436491865332-7a61a109cc05?ixlib=rb-4.0.3&auto=format&fit=crop&w=2074&q=80")',
-          }}
-        >
+      <div className="relative h-[40vh] min-h-[300px] flex items-center justify-center text-white overflow-hidden">
+        <div className="absolute inset-0 z-0">
+          <Image
+            src="https://images.unsplash.com/photo-1436491865332-7a61a109cc05?ixlib=rb-4.0.3&auto=format&fit=crop&w=2074&q=80"
+            alt="Air & Cruise Ticketing Services in Kenya"
+            fill
+            sizes="100vw"
+            className="object-cover"
+            priority
+            fetchPriority="high"
+          />
           <div className="absolute inset-0 bg-black/50" />
         </div>
         <Container className="relative z-10 text-center">
@@ -84,12 +89,14 @@ export default function FlightsPage() {
       <Section>
         <Container>
           <div className="flex flex-col md:flex-row gap-8 items-center">
-            <div className="md:w-1/2 order-2 md:order-1">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
+            <div className="md:w-1/2 order-2 md:order-1 relative h-72 rounded-lg overflow-hidden shadow-xl">
+              <Image
                 src="https://res.cloudinary.com/dbqdpitah/image/upload/v1770892892/Boeing_787-8_Dreamliner_Kenya_Airways_5Y-KZA_Large_rqu4mz.jpg"
                 alt="Travel Booking"
-                className="w-full h-72 object-cover rounded-lg shadow-xl"
+                fill
+                sizes="(max-width: 768px) 100vw, 50vw"
+                className="object-cover"
+                loading="lazy"
               />
             </div>
             <div className="md:w-1/2 order-1 md:order-2">
@@ -126,12 +133,15 @@ export default function FlightsPage() {
 
           <div className="flex flex-wrap gap-8">
             <div className="bg-white rounded-xl p-6 shadow-sm hover:shadow-md transition-all border border-gray-100 flex-grow basis-full md:basis-[calc(50%-2rem)] lg:basis-[calc(25%-2rem)]">
-              <div className="w-16 h-16 rounded-full flex items-center justify-center mb-4 overflow-hidden">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
+              <div className="w-16 h-16 rounded-full flex items-center justify-center mb-4 overflow-hidden relative">
+                <Image
                   src="https://res.cloudinary.com/dbqdpitah/image/upload/v1771067327/ticket-11_l9gexs.png"
                   alt="Air Ticketing"
+                  width={64}
+                  height={64}
+                  sizes="64px"
                   className="w-full h-full object-cover"
+                  loading="lazy"
                 />
               </div>
               <h3 className="text-xl font-bold mb-3 text-gray-900">Air Ticketing</h3>
@@ -142,12 +152,15 @@ export default function FlightsPage() {
             </div>
 
             <div className="bg-white rounded-xl p-6 shadow-sm hover:shadow-md transition-all border border-gray-100 flex-grow basis-full md:basis-[calc(50%-2rem)] lg:basis-[calc(25%-2rem)]">
-              <div className="w-16 h-16 rounded-full flex items-center justify-center mb-4 overflow-hidden">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
+              <div className="w-16 h-16 rounded-full flex items-center justify-center mb-4 overflow-hidden relative">
+                <Image
                   src="https://res.cloudinary.com/dbqdpitah/image/upload/v1771067327/ticket-12_vbwndm.png"
                   alt="Cruise Ticketing"
+                  width={64}
+                  height={64}
+                  sizes="64px"
                   className="w-full h-full object-cover"
+                  loading="lazy"
                 />
               </div>
               <h3 className="text-xl font-bold mb-3 text-gray-900">Cruise Ticketing</h3>
@@ -158,13 +171,8 @@ export default function FlightsPage() {
             </div>
 
             <div className="bg-white rounded-xl p-6 shadow-sm hover:shadow-md transition-all border border-gray-100 flex-grow basis-full md:basis-[calc(50%-2rem)] lg:basis-[calc(25%-2rem)]">
-              <div className="w-16 h-16 rounded-full flex items-center justify-center mb-4 overflow-hidden">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src="https://res.cloudinary.com/dbqdpitah/image/upload/v1771067327/ticket-13_a8k9ea.png"
-                  alt="Train Ticketing"
-                  className="w-full h-full object-cover"
-                />
+              <div className="w-16 h-16 rounded-full bg-primary/10 flex items-center justify-center mb-4 text-primary">
+                <Train size={32} />
               </div>
               <h3 className="text-xl font-bold mb-3 text-gray-900">Train Ticketing</h3>
               <p className="text-gray-600 text-sm mb-4">
@@ -174,13 +182,8 @@ export default function FlightsPage() {
             </div>
 
             <div className="bg-white rounded-xl p-6 shadow-sm hover:shadow-md transition-all border border-gray-100 flex-grow basis-full md:basis-[calc(50%-2rem)] lg:basis-[calc(25%-2rem)]">
-              <div className="w-16 h-16 rounded-full flex items-center justify-center mb-4 overflow-hidden">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src="https://res.cloudinary.com/dbqdpitah/image/upload/v1771067327/ticket-14_p1u5p1.png"
-                  alt="Bus & Ferry"
-                  className="w-full h-full object-cover"
-                />
+              <div className="w-16 h-16 rounded-full bg-primary/10 flex items-center justify-center mb-4 text-primary">
+                <Bus size={32} />
               </div>
               <h3 className="text-xl font-bold mb-3 text-gray-900">Bus &amp; Ferry</h3>
               <p className="text-gray-600 text-sm mb-4">
@@ -206,11 +209,14 @@ export default function FlightsPage() {
                 key={index}
                 className="w-24 h-16 flex items-center justify-center p-2 bg-white rounded-lg shadow-sm border border-gray-100"
               >
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
+                <Image
                   src={logo}
                   alt={`Partner ${index + 1}`}
+                  width={80}
+                  height={48}
+                  sizes="80px"
                   className="max-h-full max-w-full object-contain"
+                  loading="lazy"
                 />
               </div>
             ))}

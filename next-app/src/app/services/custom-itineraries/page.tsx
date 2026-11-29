@@ -1,5 +1,6 @@
 import { Metadata } from 'next';
 import Link from 'next/link';
+import Image from 'next/image';
 import { Calendar, MapPin, Check } from 'lucide-react';
 import Container from '@/components/ui/Container';
 import Section from '@/components/ui/Section';
@@ -95,14 +96,17 @@ export default function CustomItinerariesPage() {
       <JsonLd schema={breadcrumbsSchema} />
 
       {/* Hero */}
-      <div className="relative h-[50vh] min-h-[400px] flex items-center justify-center text-white">
-        <div
-          className="absolute inset-0 bg-cover bg-center z-0"
-          style={{
-            backgroundImage:
-              'url("https://res.cloudinary.com/dbqdpitah/image/upload/v1772005636/custom3_djob7r.png")',
-          }}
-        >
+      <div className="relative h-[50vh] min-h-[400px] flex items-center justify-center text-white overflow-hidden">
+        <div className="absolute inset-0 z-0">
+          <Image
+            src="https://res.cloudinary.com/dbqdpitah/image/upload/v1772005636/custom3_djob7r.png"
+            alt="Custom Safari Itineraries in Kenya"
+            fill
+            sizes="100vw"
+            className="object-cover"
+            priority
+            fetchPriority="high"
+          />
           <div className="absolute inset-0 bg-black/60" />
         </div>
         <Container className="relative z-10 text-center max-w-4xl">
@@ -139,11 +143,13 @@ export default function CustomItinerariesPage() {
                 className="bg-white rounded-2xl overflow-hidden shadow-md border border-gray-100 flex flex-col lg:flex-row"
               >
                 <div className="lg:w-1/2 relative min-h-[300px]">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
+                  <Image
                     src={itinerary.image}
                     alt={itinerary.title}
-                    className="w-full h-full object-cover"
+                    fill
+                    sizes="(max-width: 1024px) 100vw, 50vw"
+                    className="object-cover"
+                    loading="lazy"
                   />
                 </div>
                 <div className="lg:w-1/2 p-8 lg:p-12 flex flex-col justify-between">

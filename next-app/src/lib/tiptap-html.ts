@@ -53,7 +53,7 @@ const ExternalImageNode = Node.create({
     const caption = typeof HTMLAttributes.caption === 'string' ? HTMLAttributes.caption.trim() : '';
 
     const innerChildren: unknown[] = [
-      ['img', { src: url, alt, class: 'w-full h-auto rounded-xl shadow-2xl' }],
+      ['img', { src: url, alt, loading: 'lazy', class: 'w-full h-auto rounded-xl shadow-2xl' }],
     ];
     if (caption) {
       innerChildren.push([
@@ -95,7 +95,7 @@ const CustomImageNode = Node.create({
     return [
       'figure',
       mergeAttributes({ class: 'my-8 flex justify-center' }),
-      ['img', { src: url, alt, class: 'w-full mx-auto h-auto rounded-lg shadow-md' }],
+      ['img', { src: url, alt, loading: 'lazy', class: 'w-full mx-auto h-auto rounded-lg shadow-md' }],
     ] as [string, Record<string, unknown>, ...unknown[]];
   },
 });

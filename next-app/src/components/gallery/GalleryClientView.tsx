@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import Image from 'next/image';
 import { MapPin, X } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { GalleryImage } from '@/types';
@@ -53,11 +54,13 @@ const GalleryClientView = ({ initialImages }: GalleryClientViewProps) => {
             onClick={() => setSelectedImage(image)}
             className="group relative h-72 rounded-xl overflow-hidden shadow-md cursor-pointer bg-gray-100"
           >
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
+            <Image
               src={image.imageUrl}
               alt={image.title}
-              className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+              fill
+              sizes="(max-width: 640px) 100vw, (max-width: 768px) 50vw, (max-width: 1024px) 33vw, 25vw"
+              className="object-cover transition-transform duration-500 group-hover:scale-110"
+              loading="lazy"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-4 text-white">
               <h3 className="font-serif font-bold text-lg mb-1">{image.title}</h3>
@@ -93,12 +96,15 @@ const GalleryClientView = ({ initialImages }: GalleryClientViewProps) => {
             className="relative max-w-4xl w-full flex flex-col items-center gap-4"
             onClick={(e) => e.stopPropagation()}
           >
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src={selectedImage.imageUrl}
-              alt={selectedImage.title}
-              className="max-h-[75vh] w-auto mx-auto object-contain rounded-lg shadow-2xl"
-            />
+            <div className="relative w-full h-[75vh]">
+              <Image
+                src={selectedImage.imageUrl}
+                alt={selectedImage.title}
+                fill
+                sizes="(max-width: 896px) 100vw, 896px"
+                className="object-contain rounded-lg shadow-2xl"
+              />
+            </div>
             <div className="text-center text-white">
               <h3 className="text-2xl font-serif font-bold mb-1">{selectedImage.title}</h3>
               {selectedImage.location && (

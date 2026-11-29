@@ -1,4 +1,5 @@
 import { Metadata } from 'next';
+import Image from 'next/image';
 import { notFound, permanentRedirect } from 'next/navigation';
 import { Clock, Users, MapPin, Check, X, Star } from 'lucide-react';
 import Container from '@/components/ui/Container';
@@ -136,11 +137,17 @@ export default async function TourDetailPage({ params }: PageProps) {
       <JsonLd schema={breadcrumbsSchema} />
 
       {/* Hero Section */}
-      <div className="relative h-[60vh] min-h-[500px] flex items-end pb-12 text-white">
-        <div
-          className="absolute inset-0 bg-cover bg-center z-0"
-          style={{ backgroundImage: `url("${tourImage}")` }}
-        >
+      <div className="relative h-[60vh] min-h-[500px] flex items-end pb-12 text-white overflow-hidden">
+        <div className="absolute inset-0 z-0">
+          <Image
+            src={tourImage}
+            alt={tour.title}
+            fill
+            sizes="100vw"
+            className="object-cover"
+            priority
+            fetchPriority="high"
+          />
           <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent" />
         </div>
 

@@ -1,5 +1,6 @@
 import { Metadata } from 'next';
 import Link from 'next/link';
+import Image from 'next/image';
 import { ChevronRight, Handshake } from 'lucide-react';
 import Section from '@/components/ui/Section';
 import Container from '@/components/ui/Container';
@@ -157,13 +158,11 @@ export default async function HomePage() {
                       rel="noopener noreferrer"
                       className="w-full flex justify-center items-center h-32 bg-secondary-light p-4 rounded-lg shadow-sm hover:shadow-md transition-all"
                     >
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img src={logoUrl} alt={partner.name} className="max-h-full max-w-full object-contain transition-all duration-300" />
+                      <Image src={logoUrl} alt={partner.name} width={120} height={80} className="max-h-full max-w-full object-contain transition-all duration-300" loading="lazy" />
                     </a>
                   ) : (
                     <div className="w-full flex justify-center items-center h-32 bg-secondary-light p-4 rounded-lg shadow-sm">
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img src={logoUrl} alt={partner.name} className="max-h-full max-w-full object-contain transition-all duration-300" />
+                      <Image src={logoUrl} alt={partner.name} width={120} height={80} className="max-h-full max-w-full object-contain transition-all duration-300" loading="lazy" />
                     </div>
                   )}
                   <p className="text-xs md:text-sm font-bold text-gray-700 text-center uppercase tracking-tight line-clamp-2 px-1">
@@ -191,11 +190,13 @@ export default async function HomePage() {
                 className="group relative overflow-hidden rounded-xl h-80 block flex-grow basis-full md:basis-[calc(50%-1.5rem)] lg:basis-[calc(33.333%-1.5rem)]"
               >
                 <div className="absolute inset-0 bg-black/40 group-hover:bg-black/50 transition-all duration-500 z-10" />
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
+                <Image
                   src={region.image?.url || 'https://images.unsplash.com/photo-1516426122078-c23e76319801?ixlib=rb-4.0.3&auto=format&fit=crop&w=2068&q=80'}
                   alt={region.name}
-                  className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                  fill
+                  sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                  className="object-cover transition-transform duration-700 group-hover:scale-110"
+                  loading="lazy"
                 />
                 <div className="absolute bottom-0 left-0 right-0 p-6 z-20 text-white">
                   <h3 className="text-2xl font-serif font-bold mb-2">{region.name}</h3>
@@ -271,8 +272,7 @@ export default async function HomePage() {
             ].map((client, index) => (
               <div key={index} className="flex flex-col items-center gap-3 flex-grow basis-[40%] md:basis-[18%] lg:basis-[18%]">
                 <div className="w-40 h-40 flex items-center justify-center p-4 transition-all duration-300 bg-white rounded-lg shadow-sm">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={client.logo} alt={client.name} className="max-w-full max-h-full object-contain" />
+                  <Image src={client.logo} alt={client.name} width={120} height={120} className="max-w-full max-h-full object-contain" loading="lazy" />
                 </div>
                 <p className="text-xs md:text-sm font-bold text-gray-700 text-center uppercase tracking-tight">
                   {client.name}
@@ -300,9 +300,13 @@ export default async function HomePage() {
                 key={index}
                 className="relative overflow-hidden rounded-xl h-[300px] group shadow-lg border border-white/10 flex-grow basis-full md:basis-[calc(50%-2rem)] lg:basis-[calc(33.333%-2rem)]"
               >
-                <div
-                  className="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-110"
-                  style={{ backgroundImage: `url("${item.image}")` }}
+                <Image
+                  src={item.image}
+                  alt={item.title}
+                  fill
+                  sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                  className="object-cover transition-transform duration-700 group-hover:scale-110"
+                  loading="lazy"
                 />
                 <div className="absolute inset-0 bg-black/60 group-hover:bg-black/50 transition-colors duration-300" />
                 <div className="relative h-full flex flex-col justify-end p-8 z-10 text-center md:text-left">
@@ -346,8 +350,7 @@ export default async function HomePage() {
                   'https://res.cloudinary.com/di5ga8z9i/image/upload/v1765812604/IMG-20251214-WA0019_ncbbga.jpg',
                 ].map((logoUrl, index) => (
                   <div key={index} className="flex-grow flex justify-center items-center h-32 bg-secondary-light p-4 rounded-lg shadow-sm hover:shadow-md transition-all border border-gray-100 basis-[45%] md:basis-[22%]">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={logoUrl} alt={`Affiliate Member ${index + 1}`} className="max-h-full max-w-full object-contain" />
+                    <Image src={logoUrl} alt={`Affiliate Member ${index + 1}`} width={100} height={80} className="max-h-full max-w-full object-contain" loading="lazy" />
                   </div>
                 ))}
               </div>

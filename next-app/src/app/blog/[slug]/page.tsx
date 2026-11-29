@@ -1,5 +1,6 @@
 import { Metadata } from 'next';
 import Link from 'next/link';
+import Image from 'next/image';
 import { notFound, permanentRedirect } from 'next/navigation';
 import { Calendar, User, Clock, ArrowLeft } from 'lucide-react';
 import { PortableText } from '@portabletext/react';
@@ -143,11 +144,14 @@ export default async function BlogPostPage({ params }: PageProps) {
       <div className="relative pt-32 pb-20 md:pt-48 md:pb-32 overflow-hidden">
         {post.featuredImage?.url && (
           <div className="absolute inset-0 z-0">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
+            <Image
               src={post.featuredImage.url}
               alt={post.featuredImage.alt || post.title}
-              className="w-full h-full object-cover"
+              fill
+              sizes="100vw"
+              className="object-cover"
+              priority
+              fetchPriority="high"
             />
             <div className="absolute inset-0 bg-black/60 backdrop-blur-[2px]" />
           </div>
@@ -206,11 +210,14 @@ export default async function BlogPostPage({ params }: PageProps) {
                       externalImage: ({ value }) => (
                         <figure className="my-12 flex flex-col items-center">
                           <div className="w-full">
-                            {/* eslint-disable-next-line @next/next/no-img-element */}
-                            <img
+                            <Image
                               src={value.url}
                               alt={value.alt || ''}
+                              width={1100}
+                              height={700}
+                              sizes="(max-width: 1100px) 100vw, 1100px"
                               className="w-full h-auto rounded-xl shadow-2xl"
+                              loading="lazy"
                             />
                             {value.caption && (
                               <figcaption className="mt-4 text-center text-sm text-gray-500 italic">

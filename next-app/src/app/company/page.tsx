@@ -1,4 +1,5 @@
 import { Metadata } from 'next';
+import Image from 'next/image';
 import { Handshake } from 'lucide-react';
 import Container from '@/components/ui/Container';
 import Section from '@/components/ui/Section';
@@ -217,14 +218,17 @@ export default async function CompanyPage() {
       <JsonLd schema={faqSchema} />
 
       {/* Hero */}
-      <div className="relative h-[50vh] min-h-[400px] flex items-center justify-center text-white">
-        <div
-          className="absolute inset-0 bg-cover bg-center z-0"
-          style={{
-            backgroundImage:
-              'url("https://images.unsplash.com/photo-1516426122078-c23e76319801?ixlib=rb-4.0.3&auto=format&fit=crop&w=2068&q=80")',
-          }}
-        >
+      <div className="relative h-[50vh] min-h-[400px] flex items-center justify-center text-white overflow-hidden">
+        <div className="absolute inset-0 z-0">
+          <Image
+            src="https://images.unsplash.com/photo-1516426122078-c23e76319801?ixlib=rb-4.0.3&auto=format&fit=crop&w=2068&q=80"
+            alt="About Lindberg Safaris"
+            fill
+            sizes="100vw"
+            className="object-cover"
+            priority
+            fetchPriority="high"
+          />
           <div className="absolute inset-0 bg-black/60" />
         </div>
         <Container className="relative z-10 text-center">
@@ -274,12 +278,14 @@ export default async function CompanyPage() {
                 key={i}
                 className="bg-secondary-light rounded-xl overflow-hidden shadow-sm border border-gray-100 flex flex-col"
               >
-                <div className="h-48 overflow-hidden">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
+                <div className="h-48 overflow-hidden relative">
+                  <Image
                     src={v.image}
                     alt={v.title}
-                    className="w-full h-full object-cover transition-transform duration-500 hover:scale-105"
+                    fill
+                    sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                    className="object-cover transition-transform duration-500 hover:scale-105"
+                    loading="lazy"
                   />
                 </div>
                 <div className="p-6 flex-1 flex flex-col justify-between">
@@ -308,12 +314,14 @@ export default async function CompanyPage() {
                 key={i}
                 className="bg-white/10 rounded-xl overflow-hidden border border-white/20 flex flex-col"
               >
-                <div className="h-56 overflow-hidden">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
+                <div className="h-56 overflow-hidden relative">
+                  <Image
                     src={item.image}
                     alt={item.title}
-                    className="w-full h-full object-cover transition-transform duration-500 hover:scale-105"
+                    fill
+                    sizes="(max-width: 768px) 100vw, 33vw"
+                    className="object-cover transition-transform duration-500 hover:scale-105"
+                    loading="lazy"
                   />
                 </div>
                 <div className="p-6">
@@ -345,12 +353,14 @@ export default async function CompanyPage() {
                 key={i}
                 className="bg-secondary-light rounded-xl overflow-hidden shadow-sm border border-gray-100 flex flex-col"
               >
-                <div className="h-48 overflow-hidden">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
+                <div className="h-48 overflow-hidden relative">
+                  <Image
                     src={impact.image}
                     alt={impact.title}
-                    className="w-full h-full object-cover transition-transform duration-500 hover:scale-105"
+                    fill
+                    sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                    className="object-cover transition-transform duration-500 hover:scale-105"
+                    loading="lazy"
                   />
                 </div>
                 <div className="p-6 flex-1 flex flex-col justify-between">
@@ -388,11 +398,14 @@ export default async function CompanyPage() {
                   className="flex-grow flex flex-col items-center gap-3 basis-[40%] md:basis-[20%] lg:basis-[12%]"
                 >
                   <div className="w-full flex justify-center items-center h-32 bg-secondary-light p-4 rounded-lg shadow-sm">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img
+                    <Image
                       src={logoUrl}
                       alt={partner.name}
+                      width={120}
+                      height={80}
+                      sizes="120px"
                       className="max-h-full max-w-full object-contain"
+                      loading="lazy"
                     />
                   </div>
                   <p className="text-xs md:text-sm font-bold text-gray-700 text-center uppercase tracking-tight line-clamp-2 px-1">

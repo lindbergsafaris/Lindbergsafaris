@@ -157,8 +157,8 @@ const Header = () => {
             alt="Lindberg Safaris"
             width={160}
             height={64}
+            sizes="160px"
             className="h-16 w-auto"
-            priority
           />
         </Link>
 

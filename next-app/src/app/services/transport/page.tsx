@@ -1,4 +1,5 @@
 import { Metadata } from 'next';
+import Image from 'next/image';
 import { Check } from 'lucide-react';
 import Container from '@/components/ui/Container';
 import Section from '@/components/ui/Section';
@@ -72,14 +73,17 @@ export default async function TransportPage() {
       <JsonLd schema={schema} />
       <JsonLd schema={breadcrumbsSchema} />
 
-      <div className="relative h-[40vh] min-h-[300px] flex items-center justify-center text-white">
-        <div
-          className="absolute inset-0 bg-cover bg-center z-0"
-          style={{
-            backgroundImage:
-              'url("https://res.cloudinary.com/dbqdpitah/image/upload/v1770892041/Vehicle_khehig.jpg")',
-          }}
-        >
+      <div className="relative h-[40vh] min-h-[300px] flex items-center justify-center text-white overflow-hidden">
+        <div className="absolute inset-0 z-0">
+          <Image
+            src="https://res.cloudinary.com/dbqdpitah/image/upload/v1770892041/Vehicle_khehig.jpg"
+            alt="Safari Transport Services in Kenya"
+            fill
+            sizes="100vw"
+            className="object-cover"
+            priority
+            fetchPriority="high"
+          />
           <div className="absolute inset-0 bg-black/60" />
         </div>
         <Container className="relative z-10 text-center">
@@ -127,12 +131,14 @@ export default async function TransportPage() {
                   </Button>
                 </a>
               </div>
-              <div className="md:w-1/2">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
+              <div className="md:w-1/2 relative h-80 rounded-2xl overflow-hidden shadow-2xl border-4 border-white">
+                <Image
                   src="https://res.cloudinary.com/dbqdpitah/image/upload/v1770892041/vehicle5_vy2gbe.jpg"
                   alt="Safari Vehicle"
-                  className="w-full h-80 object-cover rounded-2xl shadow-2xl border-4 border-white"
+                  fill
+                  sizes="(max-width: 768px) 100vw, 50vw"
+                  className="object-cover"
+                  loading="lazy"
                 />
               </div>
             </div>
@@ -151,12 +157,14 @@ export default async function TransportPage() {
                   enjoyable, and memorable.
                 </p>
               </div>
-              <div className="md:w-1/2">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
+              <div className="md:w-1/2 relative h-80 rounded-2xl overflow-hidden shadow-2xl border-4 border-white">
+                <Image
                   src="https://res.cloudinary.com/dbqdpitah/image/upload/v1770892041/Vehicle_khehig.jpg"
                   alt="Fleet Car"
-                  className="w-full h-80 object-cover rounded-2xl shadow-2xl border-4 border-white"
+                  fill
+                  sizes="(max-width: 768px) 100vw, 50vw"
+                  className="object-cover"
+                  loading="lazy"
                 />
               </div>
             </div>
@@ -177,11 +185,13 @@ export default async function TransportPage() {
                       key={vehicle._id || index}
                       className="group relative h-64 rounded-xl overflow-hidden shadow-md"
                     >
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img
+                      <Image
                         src={imgUrl}
                         alt={vehicle.name || 'Safari Vehicle'}
-                        className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                        fill
+                        sizes="(max-width: 640px) 100vw, (max-width: 768px) 50vw, (max-width: 1024px) 33vw, 25vw"
+                        className="object-cover transition-transform duration-500 group-hover:scale-105"
+                        loading="lazy"
                       />
                     </div>
                   );

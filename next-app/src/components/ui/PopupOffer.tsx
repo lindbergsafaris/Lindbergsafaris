@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useEffect } from 'react';
+import Image from 'next/image';
 import { X } from 'lucide-react';
 import { getWhatsAppLink } from '@/lib/utils';
 import { PopupOffer as PopupOfferType } from '@/types';
@@ -69,18 +70,23 @@ const PopupOffer = ({ initialOffer }: PopupOfferProps) => {
       <div className="relative bg-white rounded-2xl shadow-2xl max-w-md w-full overflow-hidden animate-in zoom-in-95 duration-300">
         <button
           onClick={handleClose}
-          className="absolute top-4 right-4 p-1 bg-white/80 rounded-full hover:bg-gray-100 transition-colors z-10"
+          className="absolute top-3 right-3 w-11 h-11 flex items-center justify-center bg-white/80 rounded-full hover:bg-gray-100 transition-colors z-10"
           aria-label="Close offer"
         >
-          <X size={20} className="text-gray-500" />
+          <X size={20} className="text-gray-700" />
         </button>
 
         <div className="relative group cursor-pointer" onClick={handleClaim}>
-          <img
-            src={offer.image.url}
-            alt={offer.title}
-            className="w-full h-auto object-contain transition-transform duration-500 group-hover:scale-[1.02]"
-          />
+          <div className="relative w-full aspect-[4/3]">
+            <Image
+              src={offer.image.url}
+              alt={offer.title}
+              fill
+              sizes="(max-width: 768px) 100vw, 448px"
+              className="object-contain transition-transform duration-500 group-hover:scale-[1.02]"
+              loading="lazy"
+            />
+          </div>
           <div className="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-colors duration-300 flex items-center justify-center">
             <span className="bg-white/90 text-primary px-6 py-2 rounded-full font-bold shadow-lg opacity-0 group-hover:opacity-100 transition-opacity transform translate-y-4 group-hover:translate-y-0 duration-300">
               Claim Offer Now

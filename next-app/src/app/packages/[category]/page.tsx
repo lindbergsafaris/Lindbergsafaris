@@ -1,5 +1,6 @@
 import { Metadata } from 'next';
 import Link from 'next/link';
+import Image from 'next/image';
 import { PortableText } from '@portabletext/react';
 import Container from '@/components/ui/Container';
 import Section from '@/components/ui/Section';
@@ -117,11 +118,17 @@ export default async function ThemedPackagePage({ params }: PageProps) {
       <JsonLd schema={breadcrumbsSchema} />
 
       {/* Hero Section */}
-      <div className="relative min-h-[500px] flex items-center justify-center text-white pt-28 pb-16">
-        <div
-          className="absolute inset-0 bg-cover bg-center z-0"
-          style={{ backgroundImage: `url("${heroImage}")` }}
-        >
+      <div className="relative min-h-[500px] flex items-center justify-center text-white pt-28 pb-16 overflow-hidden">
+        <div className="absolute inset-0 z-0">
+          <Image
+            src={heroImage}
+            alt={title}
+            fill
+            sizes="100vw"
+            className="object-cover"
+            priority
+            fetchPriority="high"
+          />
           <div className="absolute inset-0 bg-black/50" />
         </div>
         <Container className="relative z-10 text-center">
@@ -152,11 +159,14 @@ export default async function ThemedPackagePage({ params }: PageProps) {
                           if (!value?.url) return null;
                           return (
                             <div className="flex justify-center my-8">
-                              {/* eslint-disable-next-line @next/next/no-img-element */}
-                              <img
+                              <Image
                                 src={value.url}
                                 alt={value.alt || 'Themed Package'}
+                                width={896}
+                                height={600}
+                                sizes="(max-width: 896px) 100vw, 896px"
                                 className="rounded-lg shadow-md max-w-full h-auto"
+                                loading="lazy"
                               />
                             </div>
                           );

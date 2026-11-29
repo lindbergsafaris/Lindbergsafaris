@@ -1,5 +1,6 @@
 'use client';
 
+import Image from 'next/image';
 import { useTranslation } from 'react-i18next';
 import Container from '@/components/ui/Container';
 import { TeamMember } from '@/types';
@@ -38,51 +39,33 @@ const TeamSection = ({ initialMembers }: TeamSectionProps) => {
         </p>
       </div>
 
-      {/* Mobile Horizontal Scroll View */}
-      <div className="md:hidden flex overflow-x-auto snap-x snap-mandatory gap-6 pb-4 no-scrollbar">
-        {teamMembers.map((member, index) => (
-          <div
-            key={member._id || index}
-            className="snap-center shrink-0 w-[80%] sm:w-[45%] group text-center"
-          >
-            <div className="relative mb-4 overflow-hidden rounded-lg aspect-[3/4]">
-              <img
-                src={
-                  member.image?.url ||
-                  'https://images.unsplash.com/photo-1511367461989-f85a21fda167?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80'
-                }
-                alt={member.name}
-                className="w-full h-full object-cover"
-              />
+      {/* Single responsive grid — renders each member image ONCE in DOM */}
+      <div className="flex overflow-x-auto snap-x snap-mandatory gap-6 pb-4 no-scrollbar md:flex-wrap md:overflow-visible md:justify-center">
+        {teamMembers.map((member, index) => {
+          const imgUrl =
+            member.image?.url ||
+            'https://images.unsplash.com/photo-1511367461989-f85a21fda167?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80';
+          return (
+            <div
+              key={member._id || index}
+              className="snap-center shrink-0 w-[80%] sm:w-[45%] md:flex-grow md:basis-[calc(45%-2rem)] lg:basis-[calc(22%-2rem)] group text-center"
+            >
+              <div className="relative mb-4 overflow-hidden rounded-lg aspect-[3/4]">
+                <Image
+                  src={imgUrl}
+                  alt={member.name}
+                  fill
+                  sizes="(max-width: 768px) 80vw, 22vw"
+                  className="object-cover transition-transform duration-500 group-hover:scale-110"
+                  loading="lazy"
+                />
+                <div className="absolute inset-0 bg-black/20 group-hover:bg-black/0 transition-colors duration-300" />
+              </div>
+              <h3 className="text-xl font-bold text-white">{member.name}</h3>
+              <p className="text-gray-200 font-medium">{member.role}</p>
             </div>
-            <h3 className="text-xl font-bold text-white">{member.name}</h3>
-            <p className="text-gray-200 font-medium">{member.role}</p>
-          </div>
-        ))}
-      </div>
-
-      {/* Desktop View */}
-      <div className="hidden md:flex flex-wrap gap-8 justify-center">
-        {teamMembers.map((member, index) => (
-          <div
-            key={member._id || index}
-            className="group text-center flex-grow basis-full md:basis-[calc(45%-2rem)] lg:basis-[calc(22%-2rem)]"
-          >
-            <div className="relative mb-4 overflow-hidden rounded-lg aspect-[3/4]">
-              <img
-                src={
-                  member.image?.url ||
-                  'https://images.unsplash.com/photo-1511367461989-f85a21fda167?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80'
-                }
-                alt={member.name}
-                className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
-              />
-              <div className="absolute inset-0 bg-black/20 group-hover:bg-black/0 transition-colors duration-300" />
-            </div>
-            <h3 className="text-xl font-bold text-white">{member.name}</h3>
-            <p className="text-gray-200 font-medium">{member.role}</p>
-          </div>
-        ))}
+          );
+        })}
       </div>
     </Container>
   );

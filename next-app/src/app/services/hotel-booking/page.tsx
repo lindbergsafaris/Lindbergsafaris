@@ -1,4 +1,5 @@
 import { Metadata } from 'next';
+import Image from 'next/image';
 import Container from '@/components/ui/Container';
 import Section from '@/components/ui/Section';
 import Button from '@/components/ui/Button';
@@ -94,13 +95,16 @@ export default function HotelBookingPage() {
 
       {/* Hero Section */}
       <div className="relative h-[70vh] min-h-[600px] flex items-center justify-center text-white overflow-hidden">
-        <div
-          className="absolute inset-0 bg-cover bg-center z-0"
-          style={{
-            backgroundImage:
-              'url("https://res.cloudinary.com/dbqdpitah/image/upload/v1771068856/Hotel-1_mnwc2j.png")',
-          }}
-        >
+        <div className="absolute inset-0 z-0">
+          <Image
+            src="https://res.cloudinary.com/dbqdpitah/image/upload/v1771068856/Hotel-1_mnwc2j.png"
+            alt="Hotels & Lodges Worldwide"
+            fill
+            sizes="100vw"
+            className="object-cover"
+            priority
+            fetchPriority="high"
+          />
           <div className="absolute inset-0 bg-black/60" />
         </div>
         <Container className="relative z-10 text-center max-w-4xl">
@@ -143,12 +147,14 @@ export default function HotelBookingPage() {
                 }`}
               >
                 <div className="md:w-1/2">
-                  <div className="overflow-hidden rounded-2xl shadow-xl h-80">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img
+                  <div className="overflow-hidden rounded-2xl shadow-xl h-80 relative">
+                    <Image
                       src={col.image}
                       alt={col.title}
-                      className="w-full h-full object-cover transition-transform duration-500 hover:scale-105"
+                      fill
+                      sizes="(max-width: 768px) 100vw, 50vw"
+                      className="object-cover transition-transform duration-500 hover:scale-105"
+                      loading="lazy"
                     />
                   </div>
                 </div>

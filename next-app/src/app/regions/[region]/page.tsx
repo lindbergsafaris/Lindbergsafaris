@@ -1,4 +1,5 @@
 import { Metadata } from 'next';
+import Image from 'next/image';
 import { notFound } from 'next/navigation';
 import Container from '@/components/ui/Container';
 import Section from '@/components/ui/Section';
@@ -101,11 +102,17 @@ export default async function RegionDestinationsPage({ params }: PageProps) {
       <JsonLd schema={schema} />
       <JsonLd schema={breadcrumbsSchema} />
 
-      <div className="relative h-[40vh] min-h-[300px] flex items-center justify-center text-white">
-        <div
-          className="absolute inset-0 bg-cover bg-center z-0"
-          style={{ backgroundImage: `url("${activeImage}")` }}
-        >
+      <div className="relative h-[40vh] min-h-[300px] flex items-center justify-center text-white overflow-hidden">
+        <div className="absolute inset-0 z-0">
+          <Image
+            src={activeImage}
+            alt={`${activeName} Safari Destinations`}
+            fill
+            sizes="100vw"
+            className="object-cover"
+            priority
+            fetchPriority="high"
+          />
           <div className="absolute inset-0 bg-black/50" />
         </div>
         <Container className="relative z-10 text-center">

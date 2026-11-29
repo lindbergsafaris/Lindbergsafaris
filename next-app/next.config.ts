@@ -2,6 +2,8 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   images: {
+    loader: "custom",
+    loaderFile: "./src/lib/cloudinaryLoader.ts",
     remotePatterns: [
       {
         protocol: "https",
@@ -15,7 +17,14 @@ const nextConfig: NextConfig = {
         protocol: "https",
         hostname: "cdn.sanity.io",
       },
+      {
+        protocol: "https",
+        hostname: "i.ytimg.com",
+      },
     ],
+  },
+  experimental: {
+    optimizePackageImports: ["lucide-react"],
   },
   async redirects() {
     return [
