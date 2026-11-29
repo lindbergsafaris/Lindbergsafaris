@@ -5,6 +5,7 @@ import { useTranslation } from 'react-i18next';
 import { Globe, ChevronDown } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import '@/lib/i18n';
+import { loadLocale } from '@/lib/i18n';
 
 interface Language {
   code: string;
@@ -42,7 +43,7 @@ const LanguageSelector = () => {
   useEffect(() => {
     const savedLang = localStorage.getItem('i18nextLng');
     if (savedLang && savedLang !== i18n.language) {
-      i18n.changeLanguage(savedLang);
+      void loadLocale(savedLang);
     }
   }, [i18n]);
 
@@ -71,7 +72,7 @@ const LanguageSelector = () => {
   }, [isOpen]);
 
   const changeLanguage = (languageCode: string) => {
-    i18n.changeLanguage(languageCode);
+    void loadLocale(languageCode);
     if (typeof window !== 'undefined') {
       localStorage.setItem('i18nextLng', languageCode);
     }

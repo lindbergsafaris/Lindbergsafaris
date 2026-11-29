@@ -1,18 +1,21 @@
 import { Metadata } from 'next';
 import Link from 'next/link';
 import Image from 'next/image';
+import dynamic from 'next/dynamic';
 import { ChevronRight, Handshake } from 'lucide-react';
 import Section from '@/components/ui/Section';
 import Container from '@/components/ui/Container';
 import Button from '@/components/ui/Button';
 import TourCard from '@/components/tours/TourCard';
-import PopupOffer from '@/components/ui/PopupOffer';
 import TeamSection from '@/components/sections/TeamSection';
-import GoogleReviewsWidget from '@/components/ui/GoogleReviewsWidget';
-import MailchimpForm from '@/components/ui/MailchimpForm';
 import HeroSlider from '@/components/home/HeroSlider';
 import HotDealsSection from '@/components/home/HotDealsSection';
+import YouTubeFacade from '@/components/ui/YouTubeFacade';
 import JsonLd from '@/components/JsonLd';
+
+const PopupOffer = dynamic(() => import('@/components/ui/PopupOffer'));
+const GoogleReviewsWidget = dynamic(() => import('@/components/ui/GoogleReviewsWidget'));
+const MailchimpForm = dynamic(() => import('@/components/ui/MailchimpForm'));
 import { SITE_URL, SITE_NAME } from '@/lib/siteConfig';
 import {
   getTours,
@@ -328,17 +331,11 @@ export default async function HomePage() {
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
             <div className="w-full">
-              <div className="relative pt-[56.25%] rounded-xl overflow-hidden shadow-lg">
-                <iframe
-                  className="absolute top-0 left-0 w-full h-full"
-                  src="https://www.youtube.com/embed/9Gi7_2C5U1o?si=sBEpRxH_hWkbwamE&start=20"
-                  title="YouTube video player"
-                  frameBorder="0"
-                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                  referrerPolicy="strict-origin-when-cross-origin"
-                  allowFullScreen
-                ></iframe>
-              </div>
+              <YouTubeFacade
+                videoId="9Gi7_2C5U1o"
+                start={20}
+                title="Lindberg Safaris Adventure Video"
+              />
             </div>
             <div>
               <h3 className="text-2xl font-serif font-bold mb-8 text-white text-center md:text-left">Affiliate Members</h3>
