@@ -18,7 +18,7 @@ const Footer = () => {
     <footer
       className="relative text-gray-800 py-12 md:py-16 bg-cover bg-center bg-no-repeat"
       style={{
-        backgroundImage: `linear-gradient(to bottom, rgba(238, 214, 175, 0.85), rgba(218, 165, 32, 0.85)), url("/safari-background.png")`,
+        backgroundImage: `linear-gradient(to bottom, rgba(238, 214, 175, 0.85), rgba(218, 165, 32, 0.85)), url("/safari-background.jpg")`,
       }}
     >
       <Container>

@@ -10,7 +10,7 @@
 
   body {
     @apply text-gray-900 font-sans antialiased;
-    background-image: url('/safari-background.png');
+    background-image: url('/safari-background.jpg');
     background-size: cover;
     background-position: center;
     background-attachment: fixed;

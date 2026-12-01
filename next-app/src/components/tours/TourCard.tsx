@@ -45,7 +45,7 @@ const TourCard: React.FC<TourCardProps> = ({
 
       <div className="p-5 flex flex-col flex-grow">
         <h2 className="text-lg font-serif font-bold mb-2 group-hover:text-primary transition-colors">
-          <Link href={`/tours/${id}`} aria-label={`View details for ${title}`}>{title}</Link>
+          <Link href={`/tours/${id}`}>{title}</Link>
         </h2>
 
         <div className="flex items-center gap-4 text-sm text-gray-600 mb-4">
@@ -64,7 +64,7 @@ const TourCard: React.FC<TourCardProps> = ({
             <span className="text-xs text-gray-600 block">From</span>
             <span className="text-lg font-bold text-primary">{formatPrice(price)}</span>
           </div>
-          <Link href={`/tours/${id}`} aria-label={`View details for ${title}`}>
+          <Link href={`/tours/${id}`} aria-label={`View Details for ${title}`}>
             <Button size="sm" variant="outline">
               View Details
             </Button>

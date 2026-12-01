@@ -190,7 +190,6 @@ export default async function HomePage() {
               <Link
                 href={`/regions/${region.slug}`}
                 key={region._id}
-                aria-label={`Explore ${region.name} region`}
                 className="group relative overflow-hidden rounded-xl h-80 block flex-grow basis-full md:basis-[calc(50%-1.5rem)] lg:basis-[calc(33.333%-1.5rem)]"
               >
                 <div className="absolute inset-0 bg-black/40 group-hover:bg-black/50 transition-all duration-500 z-10" />

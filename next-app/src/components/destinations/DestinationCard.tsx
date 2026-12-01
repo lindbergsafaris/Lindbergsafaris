@@ -16,12 +16,11 @@ export default function DestinationCard({ id, name, image, tourCount }: Destinat
   return (
     <Link
       href={`/destinations/${id}`}
-      aria-label={`Explore ${name} destination`}
       className="group relative overflow-hidden rounded-xl h-64 block"
     >
       <Image
         src={imgSrc}
-        alt={name}
+        alt=""
         fill
         sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 25vw"
         className="object-cover transition-transform duration-700 group-hover:scale-110"

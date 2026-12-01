@@ -152,7 +152,7 @@ const Header = ({ initialCategories }: HeaderProps) => {
         isScrolled ? "shadow-md py-3" : "py-4"
       )}
       style={{
-        backgroundImage: `linear-gradient(to bottom, rgba(238, 214, 175, 0.95), rgba(218, 165, 32, 0.95)), url("/safari-background.png")`,
+        backgroundImage: `linear-gradient(to bottom, rgba(238, 214, 175, 0.95), rgba(218, 165, 32, 0.95)), url("/safari-background.jpg")`,
         transform: isVisible ? 'translateY(0)' : 'translateY(-100%)',
         transition: 'transform 0.3s ease, padding 0.3s ease, box-shadow 0.3s ease',
       }}
